@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="icon" type="image" href="Physicslogo.png">
+    <title>Quiz(Yes/No):planemirror</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: rgba(53, 150, 154, 0.95); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .quiz-container {
+            background-color: #4cb1b4;
+            border: 2px solid #25787b;
+            border-radius: 12px;
+            padding: 24px 35px; 
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 6px 16px rgba(0, 74, 153, 0.15);
+            overflow: hidden; 
+        }
+
+        h2 {
+            text-align: center;
+            color: white; 
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .question-block {
+            border-top: 1px solid #cce7ff; 
+            border-radius: 8px; 
+            padding: 20px; 
+            margin: 0 -30px 22px -30px;
+        }
+        
+     
+        
+        .question-block:last-of-type {
+             margin-bottom: 22px;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: white; 
+            margin-bottom: 16px;
+            margin-top: 10px;
+            line-height: 1.4;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+
+        .options {
+            display: flex;
+            gap: 12px;
+        }
+
+        .options input[type="radio"] {
+            display: none;
+        }
+
+        .option-label {
+            flex-grow: 1; 
+            padding: 12px 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid #25787b; 
+            border-radius: 8px;
+            background-color: #f0f8ff; 
+            color: #003366; 
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .option-label:hover {
+            background-color: #61d4f7; 
+        }
+
+        .options input[type="radio"]:checked + .option-label {
+            background-color: #57e4e9; 
+            color: white;
+            border-color: #25787b;
+            transform: scale(1.02); 
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: #25787b; 
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #206264; 
+        }
+        
+        .results-container {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 24px;
+            color: #003366; 
+        }
+
+        /* --- STYLES FOR FEEDBACK --- */
+
+        /* Styling for the feedback icon (tick/cross) */
+        .feedback-icon {
+            font-weight: 700;
+            font-size: 1.5rem; 
+            margin-left: 15px;
+            display: none; /* Hide by default */
+            flex-shrink: 0; 
+        }
+
+        .feedback-icon.correct-answer {
+            color: #28a745; /* Green */
+            display: inline; 
+        }
+
+        .feedback-icon.incorrect-answer {
+            color: #dc3545; /* Red */
+            display: inline; 
+        }
+
+        /* Styling for highlighting the whole question block */
+        .correct-block {
+            border: 2px solid #28a745; /* Green */
+            background-color: #73d1d4;
+        }
+
+        .incorrect-block {
+            border: 2px solid #dc3545; /* Red */
+            background-color: #73d1d4;
+        }
+        
+        /* * --- THE FIX --- 
+         * When the .correct-block or .incorrect-block class is added 
+         * to the first question, we must re-add the top padding that 
+         * we removed, so the background doesn't overlap the title.
+        */
+        .question-block:first-of-type.correct-block,
+        .question-block:first-of-type.incorrect-block {
+            padding-top: 20px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h2>Reflection by Plane Mirror Quiz</h2>
+        <form id="physics-quiz">
+        
+            <div class="question-block" data-question="1">
+                <p class="question-text">
+                    1. Can the image in the plane mirror be formed on screen?
+                    <span class="feedback-icon"></span> </p>
+                <div class="options">
+                    <input type="radio" id="q1_yes" name="q1" value="Yes" required>
+                    <label for="q1_yes" class="option-label">Yes</label>
+                    <input type="radio" id="q1_no" name="q1" value="No">
+                    <label for="q1_no" class="option-label">No</label>
+                </div>
+            </div>
+
+            <div class="question-block" data-question="2">
+                <p class="question-text">
+                    2. Is the image formed by a plane mirror always the same size as the object?
+                    <span class="feedback-icon"></span> </p>
+                <div class="options">
+                    <input type="radio" id="q2_yes" name="q2" value="Yes" required>
+                    <label for="q2_yes" class="option-label">Yes</label>
+                    <input type="radio" id="q2_no" name="q2" value="No">
+                    <label for="q2_no" class="option-label">No</label>
+                </div>
+            </div>
+
+            <div class="question-block" data-question="3">
+                <p class="question-text">
+                    3. Are the incident angle and reflected angle always equal in reflection by a plane mirror?
+                    <span class="feedback-icon"></span> </p>
+                <div class="options">
+                    <input type="radio" id="q3_yes" name="q3" value="Yes" required>
+                    <label for="q3_yes" class="option-label">Yes</label>
+                    <input type="radio" id="q3_no" name="q3" value="No">
+                    <label for="q3_no" class="option-label">No</label>
+                </div>
+            </div>
+
+            <div class="question-block" data-question="4">
+                <p class="question-text">
+                    4. We need total 8 apparatus for reflection by plane mirror experiment.
+                    <span class="feedback-icon"></span> </p>
+                <div class="options">
+                    <input type="radio" id="q4_yes" name="q4" value="Yes" required>
+                    <label for="q4_yes" class="option-label">Yes</label>
+                    <input type="radio" id="q4_no" name="q4" value="No">
+                    <label for="q4_no" class="option-label">No</label>
+                </div>
+            </div>
+
+            <div class="question-block" data-question="5">
+                <p class="question-text">
+                    5. In this experiment, the observer's eye must be too close with the mirror.
+                    <span class="feedback-icon"></span> </p>
+                <div class="options">
+                    <input type="radio" id="q5_yes" name="q5" value="Yes" required>
+                    <label for="q5_yes" class="option-label">Yes</label>
+                    <input type="radio" id="q5_no" name="q5" value="No">
+                    <label for="q5_no" class="option-label">No</label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Quiz</button>
+            
+            <div id="results" class="results-container"></div>
+            
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('physics-quiz').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const correctAnswers = {
+                q1: 'No',
+                q2: 'Yes',
+                q3: 'Yes',
+                q4: 'Yes',
+                q5: 'No'
+            };
+
+            let score = 0;
+            const totalQuestions = 5;
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = 'q' + i;
+                const questionBlock = document.querySelector(`.question-block[data-question="${i}"]`);
+                const feedbackIcon = questionBlock.querySelector('.feedback-icon');
+
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+
+                questionBlock.classList.remove('correct-block', 'incorrect-block');
+                feedbackIcon.classList.remove('correct-answer', 'incorrect-answer');
+                feedbackIcon.textContent = '';
+                
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score++;
+                        questionBlock.classList.add('correct-block'); 
+                        feedbackIcon.textContent = '✔'; 
+                        feedbackIcon.classList.add('correct-answer'); 
+                    } else {
+                        questionBlock.classList.add('incorrect-block');
+                        feedbackIcon.textContent = '✖';
+                        feedbackIcon.classList.add('incorrect-answer'); 
+                    }
+                } else {
+                    questionBlock.classList.add('incorrect-block');
+                    feedbackIcon.textContent = '✖';
+                    feedbackIcon.classList.add('incorrect-answer');
+                }
+            }
+
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.textContent = `You scored ${score} out of ${totalQuestions}!`;
+            
+            const submitButton = document.querySelector('.submit-btn');
+            submitButton.textContent = 'Retry Quiz';
+            
+            submitButton.onclick = (e) => {
+                e.preventDefault(); 
+                location.reload(); 
+            };
+        });
+    </script>
+</body>
+</html>
